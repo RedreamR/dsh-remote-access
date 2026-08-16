@@ -1,0 +1,20 @@
+# dsh-remote-access bundle patch.
+#
+# The plugin starts a password-protected remote gateway in front of the local
+# DSH web server. It does not change the DSH server's own loopback binding.
+#
+# Configure the "远程" settings tab after the plugin loads, or override this
+# config in a profile patch layer; an empty password leaves the gateway stopped.
+- insert:
+    - id: dsh-remote-access
+      name: dsh-remote-access
+      config:
+        enabled: true
+        remoteHost: '0.0.0.0'
+        remotePort: 3081
+        password: ''
+        enableCaptcha: false
+        maxAttemptsPerDay: 20
+        maxAttemptsPer5h: 10
+        sessionTtlMs: 604800000
+        maxSessions: 100

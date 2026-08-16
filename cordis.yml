@@ -1,0 +1,19 @@
+# Development mount for dsh-remote-access.
+# Usage from the deepseek-harness repo root:
+#   pnpm dsh web --patch /abs/path/to/dsh-remote-access/cordis.yml
+#
+# For a source checkout, `name` may be a relative path from this file's
+# directory; when installed as a bundle, cordis.patch.yml uses the package name.
+- insert:
+    - id: dsh-remote-access
+      name: './src/index.ts'
+      config:
+        enabled: true
+        remoteHost: '0.0.0.0'
+        remotePort: 3081
+        password: ''
+        enableCaptcha: false
+        maxAttemptsPerDay: 20
+        maxAttemptsPer5h: 10
+        sessionTtlMs: 604800000
+        maxSessions: 100
