@@ -34,11 +34,10 @@ dsh WebUI本身不允许监听0.0.0.0，出于安全考虑也不应当这么做�
 切换到任意一个你想要的工作目录，然后执行:
 
 ```bash
-git clone https://github.com/RedreamR/dsh-remote-access.git
-dsh plugin --profile web add ./dsh-remote-access
+dsh plugin --profile web add github:RedreamR/dsh-remote-access  --dangerously-allow-all-builds
 ```
 
-如果你不介意处理pnpm脚本限制的话，也可以试试直接`dsh plugin --profile web add github:RedreamR/dsh-remote-access`。
+由于pnpm对GitHub包的限制过于诡异(什么叫我要把整个url都写进allowBuild里，而且这个文件还得放在DSH_HOME下？？)，这里只好用`--dangerously-allow-all-builds`了。
 
 使用以下命令来卸载:  
 
