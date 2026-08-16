@@ -10,8 +10,6 @@ dsh WebUI本身不允许监听0.0.0.0，出于安全考虑也不应当这么做�
 
 ## Configuration
 
-所有配置均从 DSH 配置文件读取，不再使用 `DSH_REMOTE_ACCESS_PASSWORD` 环境变量。
-
 可以通过 DSH 设置界面的 **“远程”** 页配置，也可以在 profile 的 `cordis.patch.yml` 或 `--patch` 覆盖层中配置。
 
 ```yaml
@@ -33,9 +31,14 @@ dsh WebUI本身不允许监听0.0.0.0，出于安全考虑也不应当这么做�
 
 一般而言，使用以下命令来安装:  
 
+切换到任意一个你想要的工作目录，然后执行:
+
 ```bash
-dsh plugin --profile web add github:RedreamR/dsh-remote-access
+git clone https://github.com/RedreamR/dsh-remote-access.git
+dsh plugin --profile web add ./dsh-remote-access
 ```
+
+如果你不介意处理pnpm脚本限制的话，也可以试试直接`dsh plugin --profile web add github:RedreamR/dsh-remote-access`。
 
 使用以下命令来卸载:  
 
